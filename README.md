@@ -37,12 +37,7 @@
 
 | Name                  | GitHub                                                             | Module |
 |-----------------------|--------------------------------------------------------------------|--------|
-| Abdelhalim Yasser     | [@abdelhalimyasser](https://github.com/abdelhalimyasser)           | - Core - GUI |
-| Ali Samy              | [@AliSamy12](https://github.com/Aly-Sami)                          | - Core - GUI |
-| Nour Eldeen Shaban    | [@noureldeenshaaban](https://github.com/noureldeenshaaban)         | - Parallel Module |
-| Yousef Mohamed        | [@yousefmass](https://github.com/yousefmass)                       | - Parallel Module |
-| Basmalah Ahmed        | [@basmalah-2006](https://github.com/basmalah-2006)                 | - Sequential Module |
-| Habiba Moamen         | [@habiba596](https://github.com/habiba596)                         | - Sequential Module |
+
 
 ---
 
