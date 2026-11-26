@@ -29,39 +29,6 @@
 ## Project Structure
 
 ```text
-src
- ┣ main
- ┃ ┣ java
- ┃ ┃ ┣ edu
- ┃ ┃ ┃ ┗ fcai
- ┃ ┃ ┃ ┃ ┗ os2
- ┃ ┃ ┃ ┃ ┃ ┗ make_square_multithreading_game
- ┃ ┃ ┃ ┃ ┃ ┃ ┣ benchmark                   # for benchmarking the algorithms performance and generating the results
- ┃ ┃ ┃ ┃ ┃ ┃ ┣ contracts                   # the main contracts for the algorithms
- ┃ ┃ ┃ ┃ ┃ ┃ ┣ parallel                    # the multithreading / parallel implementation of the make square solver
- ┃ ┃ ┃ ┃ ┃ ┃ ┣ sequential                  # the sequential implementation of the make square solver
- ┃ ┃ ┃ ┃ ┃ ┃ ┣ ui
- ┃ ┃ ┃ ┃ ┃ ┃ ┃ ┣ MakeSquareApplication.java  # the main class for the application
- ┃ ┃ ┃ ┃ ┃ ┃ ┃ ┗ MakeSquareController.java   # the controller class for the application
- ┃ ┃ ┃ ┃ ┃ ┃ ┗ Launcher.java               # the launcher class for the application
- ┃ ┃ ┗ module-info.java
- ┃ ┗ resources
- ┃ ┃ ┗ edu
- ┃ ┃ ┃ ┗ fcai
- ┃ ┃ ┃ ┃ ┗ os2
- ┃ ┃ ┃ ┃ ┃ ┗ make_square_multithreading_game
- ┃ ┃ ┃ ┃ ┃ ┃ ┗ ui                          # the resources for the ui
- ┃ ┃ ┃ ┃ ┃ ┃ ┃ ┣ main.fxml
- ┃ ┃ ┃ ┃ ┃ ┃ ┃ ┗ styles.css
- ┗ test
- ┃ ┗ java
- ┃ ┃ ┗ edu
- ┃ ┃ ┃ ┗ fcai
- ┃ ┃ ┃ ┃ ┗ os2
- ┃ ┃ ┃ ┃ ┃ ┗ make_square_multithreading_game
- ┃ ┃ ┃ ┃ ┃ ┃ ┣ benchmarks   
- ┃ ┃ ┃ ┃ ┃ ┃ ┣ parallel
- ┃ ┃ ┃ ┃ ┃ ┃ ┗ sequential
 ```
 
 ---
