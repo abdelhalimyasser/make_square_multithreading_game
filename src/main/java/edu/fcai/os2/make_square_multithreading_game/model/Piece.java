@@ -7,24 +7,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Represents one physical puzzle piece, either from a predefined {@link PieceType}
- * or from a custom 0/1 shape matrix.
- */
-public class Piece {
+
+public final class Piece {
     private final int id;
     private final String name;
     private final PieceType type;
     private final int[][] baseShape;
     private final List<PieceOrientation> allUniqueOrientations;
 
-    /**
-     * Creates a piece backed by one of the predefined standard Tetris {@link PieceType}s.
-     *
-     * @param id   positive unique piece identifier
-     * @param type predefined piece type (must not be {@code null})
-     * @throws IllegalArgumentException if {@code id <= 0} or {@code type == null}
-     */
+
     public Piece(int id, PieceType type) {
         if (id <= 0) {
             throw new IllegalArgumentException("Piece id must be positive, got: " + id);
@@ -39,14 +30,7 @@ public class Piece {
         this.allUniqueOrientations = generateAllUniqueOrientations();
     }
 
-    /**
-     * Creates a custom puzzle piece (such as one loaded from an input file) with {@code type == null}.
-     *
-     * @param id        positive unique piece identifier
-     * @param name      non-blank display name for the piece
-     * @param baseShape non-empty rectangular 0/1 matrix containing at least one {@code 1} cell
-     * @throws IllegalArgumentException if any argument is invalid
-     */
+
     public Piece(int id, String name, int[][] baseShape) {
         if (id <= 0) {
             throw new IllegalArgumentException("Piece id must be positive, got: " + id);
@@ -62,38 +46,19 @@ public class Piece {
         this.allUniqueOrientations = generateAllUniqueOrientations();
     }
 
-    /**
-     * Returns the positive identifier of this piece.
-     *
-     * @return piece ID
-     */
     public int getId() {
         return this.id;
     }
 
-    /**
-     * Returns the display name of this piece.
-     *
-     * @return piece name
-     */
+
     public String getName() {
         return this.name;
     }
 
-    /**
-     * Returns the predefined {@link PieceType}, or {@code null} if this piece is custom.
-     *
-     * @return piece type or {@code null}
-     */
     public PieceType getType() {
         return this.type;
     }
 
-    /**
-     * Returns the number of solid ({@code 1}) cells occupied by this piece.
-     *
-     * @return positive cell count
-     */
     public int getCellCount() {
         int count = 0;
         for (int r = 0; r < this.baseShape.length; r++) {
@@ -106,22 +71,10 @@ public class Piece {
         return count;
     }
 
-    /**
-     * Returns a defensive deep copy of the piece's base shape matrix.
-     *
-     * @return deep copy of {@code baseShape}
-     */
     public int[][] getBaseShapeCopy() {
         return copyGrid(this.baseShape);
     }
 
-    /**
-     * Returns an unmodifiable list of unique orientations for this piece.
-     *
-     * @param allowFlip {@code true} to include horizontally flipped orientations,
-     *                  {@code false} to include only pure rotational orientations
-     * @return unmodifiable list of unique {@link PieceOrientation}s
-     */
     public List<PieceOrientation> getOrientations(boolean allowFlip) {
         if (allowFlip) {
             return this.allUniqueOrientations;

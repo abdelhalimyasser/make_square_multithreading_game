@@ -10,22 +10,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Reads custom puzzle definitions from text files or {@link Reader} streams using
- * the assignment format: piece count on the first line, followed by each piece's
- * {@code rows cols} header and {@code rows} lines of {@code 0}/{@code 1} shape data.
- */
+
+
 public class PuzzleInputParser {
     private static final char UTF8_BOM = '\uFEFF';
 
-    /**
-     * Parses puzzle pieces from the specified UTF-8 text file.
-     *
-     * @param file input file containing one puzzle definition
-     * @return unmodifiable list of parsed {@link Piece}s with 1-based IDs
-     * @throws IOException              if an I/O error occurs while reading the file
-     * @throws IllegalArgumentException if {@code file} is {@code null} or the file format is invalid
-     */
+
     public List<Piece> parse(File file) throws IOException {
         if (file == null) {
             throw new IllegalArgumentException("Input file cannot be null.");
@@ -35,15 +25,7 @@ public class PuzzleInputParser {
         }
     }
 
-    /**
-     * Parses puzzle pieces from the given character {@link Reader}.
-     * The caller remains responsible for closing {@code reader}.
-     *
-     * @param reader character stream containing one puzzle definition
-     * @return unmodifiable list of parsed {@link Piece}s with 1-based IDs
-     * @throws IOException              if an I/O error occurs while reading
-     * @throws IllegalArgumentException if {@code reader} is {@code null} or the input format is invalid
-     */
+
     public List<Piece> parse(Reader reader) throws IOException {
         if (reader == null) {
             throw new IllegalArgumentException("Input reader cannot be null.");
@@ -96,12 +78,6 @@ public class PuzzleInputParser {
         return Collections.unmodifiableList(pieces);
     }
 
-    /**
-     * Checks whether the given file exists, is a regular file, and conforms to the puzzle input format.
-     *
-     * @param file file to validate
-     * @return {@code true} if the file can be parsed cleanly, {@code false} otherwise
-     */
     public boolean validateFormat(File file) {
         if (file == null || !file.exists() || !file.isFile()) {
             return false;

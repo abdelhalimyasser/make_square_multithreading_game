@@ -3,40 +3,24 @@ package edu.fcai.os2.make_square_multithreading_game.model;
 import java.util.Arrays;
 import java.util.Objects;
 
-/**
- * Stores an immutable snapshot of a completed 4x4 puzzle solution together with
- * a deterministic, collision-free hash string for deduplication.
- */
-public class Solution {
+
+public final class Solution {
     private final int[][] grid;
     private final String hash;
 
-    /**
-     * Creates an immutable solution from a completed 4x4 board grid.
-     *
-     * @param grid 4x4 matrix where every cell contains a positive piece ID
-     * @throws IllegalArgumentException if {@code grid} is {@code null}, not 4x4, or contains any non-positive cell
-     */
+    
     public Solution(int[][] grid) {
         validateGrid(grid);
         this.grid = copyGrid(grid);
         this.hash = computeHash(this.grid);
     }
 
-    /**
-     * Returns a defensive deep copy of the 4x4 solution grid.
-     *
-     * @return fresh 4x4 array copy
-     */
+    
     public int[][] getGridCopy() {
         return copyGrid(this.grid);
     }
 
-    /**
-     * Returns the deterministic hash string uniquely identifying this solution grid.
-     *
-     * @return solution hash string
-     */
+    
     public String getHash() {
         return this.hash;
     }

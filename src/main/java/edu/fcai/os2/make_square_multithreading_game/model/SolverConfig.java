@@ -7,66 +7,26 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Holds all input data and execution parameters required for one puzzle run,
- * together with validation helpers.
- */
-public class SolverConfig {
-    private final List<Piece> pieces;
-    private final int animationDelayMs;
-    private final boolean allowFlip;
+public record SolverConfig(List<Piece> pieces, int animationDelayMs, boolean allowFlip) {
 
-    /**
-     * Creates a solver configuration for the specified pieces, animation delay, and flip setting.
-     * Invalid puzzle parameters are preserved so callers can inspect them via {@link #validate()}
-     * and {@link #getValidationErrors()}.
-     *
-     * @param pieces    list of puzzle pieces (may be {@code null} or empty, treated as empty list)
-     * @param delayMs   visualization delay in milliseconds between board updates
-     * @param allowFlip whether pieces may be flipped horizontally in addition to rotated
-     */
-    public SolverConfig(List<Piece> pieces, int delayMs, boolean allowFlip) {
-        if (pieces == null) {
-            this.pieces = Collections.emptyList();
-        } else {
-            this.pieces = Collections.unmodifiableList(new ArrayList<Piece>(pieces));
-        }
-        this.animationDelayMs = delayMs;
-        this.allowFlip = allowFlip;
+    public SolverConfig {
+        pieces = (pieces == null)
+                ? List.of()
+                : Collections.unmodifiableList(new ArrayList<>(pieces));
     }
 
-    /**
-     * Returns an unmodifiable list of pieces configured for this puzzle.
-     *
-     * @return list of pieces
-     */
     public List<Piece> getPieces() {
         return this.pieces;
     }
 
-    /**
-     * Returns the configured visualization animation delay in milliseconds.
-     *
-     * @return animation delay in milliseconds
-     */
     public int getAnimationDelayMs() {
         return this.animationDelayMs;
     }
 
-    /**
-     * Indicates whether horizontal flipping is allowed for pieces in this run.
-     *
-     * @return {@code true} if flipping is allowed, {@code false} otherwise
-     */
     public boolean allowsFlip() {
         return this.allowFlip;
     }
 
-    /**
-     * Computes the total number of solid cells across all non-null pieces in this configuration.
-     *
-     * @return total solid cell count
-     */
     public int getTotalCellCount() {
         int total = 0;
         for (Piece piece : this.pieces) {
@@ -77,37 +37,22 @@ public class SolverConfig {
         return total;
     }
 
-    /**
-     * Checks whether the total solid cells of all pieces exactly equals the 4x4 board area (16).
-     *
-     * @return {@code true} if total cell count equals {@code Board.SIZE * Board.SIZE}
-     */
     public boolean hasExactBoardArea() {
         return getTotalCellCount() == Board.SIZE * Board.SIZE;
     }
 
-    /**
-     * Validates this configuration against all puzzle constraints.
-     *
-     * @return {@code true} if there are no validation errors, {@code false} otherwise
-     */
     public boolean validate() {
         return getValidationErrors().isEmpty();
     }
 
-    /**
-     * Collects all human-readable validation error messages for this configuration.
-     *
-     * @return unmodifiable list of validation errors (empty if configuration is valid)
-     */
     public List<String> getValidationErrors() {
-        List<String> errors = new ArrayList<String>();
+        List<String> errors = new ArrayList<>();
         boolean hasNullPiece = false;
 
         if (this.pieces.isEmpty()) {
             errors.add("At least one piece must be provided.");
         } else {
-            Set<Integer> seenIds = new HashSet<Integer>();
+            Set<Integer> seenIds = new HashSet<>();
             for (Piece piece : this.pieces) {
                 if (piece == null) {
                     if (!hasNullPiece) {
@@ -138,18 +83,8 @@ public class SolverConfig {
         return Collections.unmodifiableList(errors);
     }
 
-    /**
-     * Builds a {@link SolverConfig} from counts of predefined standard Tetris {@link PieceType}s.
-     * Pieces are assigned sequential 1-based IDs in deterministic {@link PieceType} enum order.
-     *
-     * @param counts    map of piece types to desired counts (may be {@code null} or empty)
-     * @param delayMs   animation delay in milliseconds
-     * @param allowFlip whether pieces may be flipped horizontally
-     * @return constructed {@link SolverConfig}
-     * @throws IllegalArgumentException if {@code counts} contains a {@code null} key or negative count
-     */
     public static SolverConfig fromTetrisCounts(Map<PieceType, Integer> counts, int delayMs, boolean allowFlip) {
-        List<Piece> pieceList = new ArrayList<Piece>();
+        List<Piece> pieceList = new ArrayList<>();
         if (counts != null) {
             if (counts.containsKey(null)) {
                 throw new IllegalArgumentException("PieceType key in counts map cannot be null.");

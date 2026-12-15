@@ -3,58 +3,30 @@ package edu.fcai.os2.make_square_multithreading_game.model;
 import java.util.Arrays;
 import java.util.Objects;
 
-/**
- * Represents one immutable valid orientation of a puzzle piece.
- * An orientation is defined by its 0/1 shape matrix, clockwise rotation in degrees,
- * and whether it was flipped horizontally.
- */
-public class PieceOrientation {
-    private final int[][] shape;
-    private final int rotationDegrees;
-    private final boolean flippedHorizontally;
+public record PieceOrientation(int[][] shape, int rotationDegrees, boolean flippedHorizontally) {
 
-    /**
-     * Creates an immutable orientation from the given shape and transformation metadata.
-     *
-     * @param shape               non-empty rectangular 0/1 matrix with at least one {@code 1} cell
-     * @param rotationDegrees     clockwise rotation angle in degrees (must be a multiple of 90)
-     * @param flippedHorizontally {@code true} if horizontally flipped, {@code false} otherwise
-     * @throws IllegalArgumentException if the shape is invalid or {@code rotationDegrees} is not a multiple of 90
-     */
-    public PieceOrientation(int[][] shape, int rotationDegrees, boolean flippedHorizontally) {
+    public PieceOrientation {
         validateShape(shape);
         if (rotationDegrees % 90 != 0) {
             throw new IllegalArgumentException(
                     "Rotation degrees must be a multiple of 90, got: " + rotationDegrees);
         }
-        this.shape = copyShape(shape);
-        this.rotationDegrees = ((rotationDegrees % 360) + 360) % 360;
-        this.flippedHorizontally = flippedHorizontally;
+        shape = copyShape(shape);
+        rotationDegrees = ((rotationDegrees % 360) + 360) % 360;
     }
 
-    /**
-     * Returns a defensive deep copy of this orientation's 0/1 shape matrix.
-     *
-     * @return a fresh 2D array copy of the shape
-     */
-    public int[][] getShapeCopy() {
+    public int[][] shape() {
         return copyShape(this.shape);
     }
 
-    /**
-     * Returns the clockwise rotation in degrees ({@code 0}, {@code 90}, {@code 180}, or {@code 270}).
-     *
-     * @return normalized rotation degrees
-     */
+    public int[][] getShapeCopy() {
+        return shape();
+    }
+
     public int getRotationDegrees() {
         return this.rotationDegrees;
     }
 
-    /**
-     * Indicates whether this orientation is horizontally flipped.
-     *
-     * @return {@code true} if horizontally flipped, {@code false} otherwise
-     */
     public boolean isFlippedHorizontally() {
         return this.flippedHorizontally;
     }
@@ -76,10 +48,9 @@ public class PieceOrientation {
         if (this == o) {
             return true;
         }
-        if (!(o instanceof PieceOrientation)) {
+        if (!(o instanceof PieceOrientation that)) {
             return false;
         }
-        PieceOrientation that = (PieceOrientation) o;
         return this.rotationDegrees == that.rotationDegrees
                 && this.flippedHorizontally == that.flippedHorizontally
                 && Arrays.deepEquals(this.shape, that.shape);

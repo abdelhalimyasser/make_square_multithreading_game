@@ -2,9 +2,7 @@ package edu.fcai.os2.make_square_multithreading_game.model;
 
 import java.util.Arrays;
 
-/**
- * Seven predefined standard Tetris piece types with their base 0/1 shapes and UI hex colors.
- */
+
 public enum PieceType {
     I(new int[][]{
             {1, 1, 1, 1}
@@ -50,20 +48,12 @@ public enum PieceType {
         this.colorHex = colorHex;
     }
 
-    /**
-     * Returns a defensive deep copy of the base 0/1 shape matrix for this piece type.
-     *
-     * @return a fresh 2D array containing the base shape
-     */
+    
     public int[][] getBaseShape() {
         return copyShape(this.baseShape);
     }
 
-    /**
-     * Returns the hexadecimal RGB color string associated with this piece type.
-     *
-     * @return color hex string (for example, {@code "#00BCD4"})
-     */
+    
     public String getColorHex() {
         return this.colorHex;
     }
