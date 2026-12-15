@@ -1,7 +1,428 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane fx:id="rootPane"
+            prefHeight="780.0"
+            prefWidth="1240.0"
+            styleClass="app-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.fcai.os2.make_square_multithreading_game.ui.MakeSquareController">
+
+    <!-- Custom Cross-Platform Frameless Title Bar -->
+    <top>
+        <HBox fx:id="titleBar"
+              alignment="CENTER_LEFT"
+              maxHeight="39.0"
+              minHeight="39.0"
+              prefHeight="39.0"
+              styleClass="custom-title-bar">
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="title-bar-left">
+                <padding>
+                    <Insets bottom="0.0" left="14.0" right="10.0" top="0.0"/>
+                </padding>
+                <SVGPath content="M 1 1 H 6 V 6 H 1 Z M 8 1 H 13 V 6 H 8 Z M 1 8 H 6 V 13 H 1 Z M 8 8 H 13 V 13 H 8 Z"
+                         styleClass="app-logo-icon"/>
+                <Label styleClass="window-title" text="Make a Square"/>
+                <Label styleClass="window-tag" text="OS2 · Multithreading"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox fx:id="windowControlsBox" alignment="CENTER_RIGHT" spacing="0.0">
+                <Button fx:id="minimizeBtn"
+                        focusTraversable="false"
+                        onAction="#onMinimizeClicked"
+                        styleClass="window-control-btn">
+                    <graphic>
+                        <SVGPath content="M 1 5.5 H 11" styleClass="window-control-icon"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="maximizeBtn"
+                        focusTraversable="false"
+                        onAction="#onMaximizeRestoreClicked"
+                        styleClass="window-control-btn">
+                    <graphic>
+                        <SVGPath fx:id="maximizeIcon"
+                                 content="M 1.5 1.5 H 10.5 V 10.5 H 1.5 Z"
+                                 styleClass="window-control-icon"/>
+                    </graphic>
+                </Button>
+                <Button fx:id="closeBtn"
+                        focusTraversable="false"
+                        onAction="#onCloseClicked"
+                        styleClass="window-close-btn">
+                    <graphic>
+                        <SVGPath content="M 1.5 1.5 L 10.5 10.5 M 10.5 1.5 L 1.5 10.5"
+                                 styleClass="window-control-icon"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- Two-Column Engineering Workspace -->
+    <center>
+        <HBox styleClass="workspace-container">
+
+            <!-- Left Control Sidebar (~308px fixed width) -->
+            <VBox maxWidth="308.0" minWidth="308.0" prefWidth="308.0" styleClass="sidebar-panel">
+                <ScrollPane fx:id="sidebarScrollPane"
+                            fitToWidth="true"
+                            hbarPolicy="NEVER"
+                            styleClass="sidebar-scroll"
+                            VBox.vgrow="ALWAYS">
+                    <VBox spacing="16.0" styleClass="sidebar-body">
+                        <padding>
+                            <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
+                        </padding>
+
+                        <!-- Section 1: Puzzle Input -->
+                        <VBox spacing="10.0">
+                            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                <Label styleClass="section-heading" text="PUZZLE INPUT"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="clearPiecesBtn"
+                                        onAction="#onClearPiecesClicked"
+                                        styleClass="btn-compact-secondary"
+                                        text="Clear"/>
+                            </HBox>
+
+                            <!-- Live Cell Budget Bar / Counter -->
+                            <VBox spacing="7.0" styleClass="budget-box">
+                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                    <Label styleClass="muted-caption" text="Board Area Target"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="cellCounterLabel"
+                                           styleClass="cell-counter-text"
+                                           text="Cells: 0 / 16"/>
+                                </HBox>
+                                <StackPane fx:id="budgetTrack"
+                                           alignment="CENTER_LEFT"
+                                           maxHeight="4.0"
+                                           minHeight="4.0"
+                                           prefHeight="4.0"
+                                           styleClass="budget-track">
+                                    <Region fx:id="budgetFill"
+                                            maxHeight="4.0"
+                                            maxWidth="0.0"
+                                            minHeight="4.0"
+                                            minWidth="0.0"
+                                            prefHeight="4.0"
+                                            prefWidth="0.0"
+                                            styleClass="budget-fill"/>
+                                </StackPane>
+                            </VBox>
+
+                            <!-- Standard Tetris 7-Piece Selector (populated by controller) -->
+                            <VBox fx:id="tetrisSelectorContainer" spacing="6.0"/>
+
+                            <!-- Loaded Custom File Summary Card -->
+                            <VBox fx:id="customFileCard"
+                                  managed="false"
+                                  spacing="9.0"
+                                  styleClass="loaded-file-card"
+                                  visible="false">
+                                <HBox alignment="CENTER_LEFT" spacing="9.0">
+                                    <SVGPath content="M 2 1 H 8 L 11 4 V 13 H 2 Z M 8 1 V 4 H 11"
+                                             styleClass="inline-icon"/>
+                                    <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                        <Label fx:id="loadedFileNameLabel"
+                                               maxWidth="Infinity"
+                                               styleClass="loaded-file-name"
+                                               text=""/>
+                                        <Label fx:id="loadedFileMetaLabel"
+                                               styleClass="muted-caption"
+                                               text=""/>
+                                    </VBox>
+                                </HBox>
+                                <FlowPane fx:id="customFilePreviewPane" hgap="6.0" vgap="6.0"/>
+                                <Button fx:id="usePresetsBtn"
+                                        maxWidth="Infinity"
+                                        onAction="#onSwitchToPresetsClicked"
+                                        styleClass="btn-secondary"
+                                        text="Use Tetris Presets"/>
+                            </VBox>
+
+                            <!-- Load .txt File Action -->
+                            <Button fx:id="loadFileBtn"
+                                    graphicTextGap="8.0"
+                                    maxWidth="Infinity"
+                                    onAction="#onLoadFileClicked"
+                                    styleClass="btn-secondary"
+                                    text="Load .txt File">
+                                <graphic>
+                                    <SVGPath content="M 1 3 H 5.5 L 7 4.5 H 13 V 11.5 H 1 Z"
+                                             styleClass="btn-icon"/>
+                                </graphic>
+                            </Button>
+                        </VBox>
+
+                        <Region maxHeight="1.0" minHeight="1.0" prefHeight="1.0" styleClass="section-divider"/>
+
+                        <!-- Section 2: Solver Settings -->
+                        <VBox spacing="12.0">
+                            <Label styleClass="section-heading" text="SOLVER SETTINGS"/>
+
+                            <CheckBox fx:id="allowFlipCheckBox"
+                                      styleClass="dark-checkbox"
+                                      text="Allow Horizontal Flip"/>
+
+                            <VBox spacing="6.0">
+                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                    <Label styleClass="control-label" text="Animation Delay"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="delayValueLabel"
+                                           styleClass="delay-readout"
+                                           text="25 ms"/>
+                                </HBox>
+                                <Slider fx:id="delaySlider"
+                                        blockIncrement="5.0"
+                                        max="250.0"
+                                        min="0.0"
+                                        styleClass="dark-slider"
+                                        value="25.0"/>
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label styleClass="slider-tick-label" text="0 ms"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label styleClass="slider-tick-label" text="250 ms"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <!-- Inline Validation Error Box (No Native OS Alerts) -->
+                        <VBox fx:id="validationBox"
+                              managed="false"
+                              spacing="6.0"
+                              styleClass="validation-box"
+                              visible="false">
+                            <HBox alignment="CENTER_LEFT" spacing="7.0">
+                                <SVGPath content="M 6 1 L 11.5 10.5 H 0.5 Z M 6 4.2 V 7.0 M 6 8.5 V 9.0"
+                                         styleClass="validation-icon"/>
+                                <Label styleClass="validation-title" text="Validation Error"/>
+                            </HBox>
+                            <VBox fx:id="validationMessagesBox" spacing="4.0"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- Pinned Bottom Action Bar -->
+                <HBox spacing="8.0" styleClass="sidebar-footer">
+                    <padding>
+                        <Insets bottom="14.0" left="16.0" right="16.0" top="12.0"/>
+                    </padding>
+                    <Button fx:id="startBtn"
+                            graphicTextGap="7.0"
+                            maxWidth="Infinity"
+                            onAction="#onStartClicked"
+                            styleClass="btn-primary"
+                            text="Start Solver"
+                            HBox.hgrow="ALWAYS">
+                        <graphic>
+                            <SVGPath content="M 2 1.5 L 9.5 6 L 2 10.5 Z" styleClass="btn-primary-icon"/>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="stopBtn"
+                            disable="true"
+                            graphicTextGap="6.0"
+                            minWidth="86.0"
+                            onAction="#onStopClicked"
+                            styleClass="btn-destructive"
+                            text="Stop">
+                        <graphic>
+                            <SVGPath content="M 2 2 H 9 V 9 H 2 Z" styleClass="btn-destructive-icon"/>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+
+            <!-- Main Right Workspace -->
+            <VBox styleClass="right-workspace" HBox.hgrow="ALWAYS">
+
+                <!-- Top Telemetry Status Strip -->
+                <HBox alignment="CENTER_LEFT" spacing="22.0" styleClass="telemetry-bar">
+                    <padding>
+                        <Insets bottom="10.0" left="20.0" right="20.0" top="10.0"/>
+                    </padding>
+
+                    <VBox spacing="2.0">
+                        <Label styleClass="telemetry-label" text="STATE"/>
+                        <HBox alignment="CENTER_LEFT" spacing="7.0">
+                            <Region fx:id="stateIndicatorDot"
+                                    maxHeight="7.0"
+                                    maxWidth="7.0"
+                                    minHeight="7.0"
+                                    minWidth="7.0"
+                                    prefHeight="7.0"
+                                    prefWidth="7.0"
+                                    styleClass="state-dot-idle"/>
+                            <Label fx:id="searchStateLabel" styleClass="telemetry-value" text="Idle"/>
+                        </HBox>
+                    </VBox>
+
+                    <Region maxWidth="1.0" minWidth="1.0" prefHeight="28.0" prefWidth="1.0" styleClass="telemetry-separator"/>
+
+                    <VBox spacing="2.0">
+                        <Label styleClass="telemetry-label" text="ACTIVE WORKERS"/>
+                        <Label fx:id="activeWorkersLabel" styleClass="telemetry-mono" text="0"/>
+                    </VBox>
+
+                    <Region maxWidth="1.0" minWidth="1.0" prefHeight="28.0" prefWidth="1.0" styleClass="telemetry-separator"/>
+
+                    <VBox spacing="2.0">
+                        <Label styleClass="telemetry-label" text="UNIQUE SOLUTIONS"/>
+                        <Label fx:id="solutionsCountLabel" styleClass="telemetry-mono" text="0"/>
+                    </VBox>
+
+                    <Region maxWidth="1.0" minWidth="1.0" prefHeight="28.0" prefWidth="1.0" styleClass="telemetry-separator"/>
+
+                    <VBox spacing="2.0">
+                        <Label styleClass="telemetry-label" text="ELAPSED"/>
+                        <Label fx:id="elapsedTimeLabel" styleClass="telemetry-mono" text="00:00.0"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Clean Tab Switcher Bar -->
+                <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="tab-switcher-bar">
+                    <padding>
+                        <Insets bottom="0.0" left="18.0" right="18.0" top="6.0"/>
+                    </padding>
+                    <Button fx:id="liveThreadsTabBtn"
+                            onAction="#onShowLiveThreadsTab"
+                            styleClass="tab-btn-active"
+                            text="Live Threads"/>
+                    <Button fx:id="solutionsTabBtn"
+                            onAction="#onShowSolutionsTab"
+                            styleClass="tab-btn"
+                            text="Solutions (0)"/>
+                </HBox>
+
+                <!-- Tab Content Stack -->
+                <StackPane fx:id="workspaceStack" VBox.vgrow="ALWAYS">
+
+                    <!-- Tab 1: Live Threads -->
+                    <StackPane fx:id="liveThreadsPane">
+                        <ScrollPane fx:id="threadsScrollPane"
+                                    fitToWidth="true"
+                                    hbarPolicy="NEVER"
+                                    styleClass="workspace-scroll">
+                            <FlowPane fx:id="boardsFlowPane" hgap="14.0" styleClass="boards-flow" vgap="14.0">
+                                <padding>
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="18.0"/>
+                                </padding>
+                            </FlowPane>
+                        </ScrollPane>
+
+                        <VBox fx:id="threadsEmptyState"
+                              alignment="CENTER"
+                              mouseTransparent="true"
+                              spacing="9.0"
+                              styleClass="empty-state-box">
+                            <SVGPath content="M 1 1 H 6 V 6 H 1 Z M 9 1 H 14 V 6 H 9 Z M 17 1 H 22 V 6 H 17 Z M 1 9 H 6 V 14 H 1 Z M 9 9 H 14 V 14 H 9 Z M 17 9 H 22 V 14 H 17 Z M 1 17 H 6 V 22 H 1 Z M 9 17 H 14 V 22 H 9 Z M 17 17 H 22 V 22 H 17 Z"
+                                     styleClass="empty-state-icon"/>
+                            <Label styleClass="empty-state-title" text="No Active Worker Threads"/>
+                            <Label maxWidth="380.0"
+                                   styleClass="empty-state-subtitle"
+                                   text="Select standard Tetris pieces totaling 16 cells or load a .txt puzzle file, then press Start Solver to watch each worker thread backtrack in real time."
+                                   textAlignment="CENTER"
+                                   wrapText="true"/>
+                        </VBox>
+                    </StackPane>
+
+                    <!-- Tab 2: Solutions (N) -->
+                    <VBox fx:id="solutionsPane" managed="false" visible="false">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="solutions-header">
+                            <padding>
+                                <Insets bottom="10.0" left="20.0" right="20.0" top="12.0"/>
+                            </padding>
+                            <Label fx:id="solutionsSummaryLabel"
+                                   styleClass="solutions-summary"
+                                   text="No solutions discovered yet"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="copyStatusLabel" styleClass="copy-feedback" text=""/>
+                            <Button fx:id="copyOutputBtn"
+                                    graphicTextGap="7.0"
+                                    onAction="#onCopyOutputClicked"
+                                    styleClass="btn-secondary"
+                                    text="Copy Output">
+                                <graphic>
+                                    <SVGPath content="M 4 4 H 11 V 12 H 4 Z M 2 9 V 2 H 9"
+                                             styleClass="btn-icon"/>
+                                </graphic>
+                            </Button>
+                        </HBox>
+
+                        <HBox spacing="16.0" styleClass="solutions-body" VBox.vgrow="ALWAYS">
+                            <padding>
+                                <Insets bottom="18.0" left="20.0" right="20.0" top="6.0"/>
+                            </padding>
+
+                            <!-- Visual 4x4 Black Mini-Boards Grid -->
+                            <StackPane styleClass="solutions-grid-shell" HBox.hgrow="ALWAYS">
+                                <ScrollPane fitToWidth="true"
+                                            hbarPolicy="NEVER"
+                                            styleClass="workspace-scroll">
+                                    <FlowPane fx:id="solutionsFlowPane"
+                                              hgap="12.0"
+                                              styleClass="solutions-flow"
+                                              vgap="12.0">
+                                        <padding>
+                                            <Insets bottom="12.0" left="4.0" right="8.0" top="4.0"/>
+                                        </padding>
+                                    </FlowPane>
+                                </ScrollPane>
+
+                                <VBox fx:id="solutionsEmptyState"
+                                      alignment="CENTER"
+                                      mouseTransparent="true"
+                                      spacing="6.0">
+                                    <Label fx:id="solutionsEmptyTitleLabel"
+                                           styleClass="empty-state-title"
+                                           text="No Solutions Yet"/>
+                                    <Label fx:id="solutionsEmptySubLabel"
+                                           maxWidth="320.0"
+                                           styleClass="empty-state-subtitle"
+                                           text="Unique 4x4 solutions will appear here both visually and in formatted text output."
+                                           textAlignment="CENTER"
+                                           wrapText="true"/>
+                                </VBox>
+                            </StackPane>
+
+                            <!-- Required SolutionFormatter Text Output Panel -->
+                            <VBox maxWidth="280.0"
+                                  minWidth="248.0"
+                                  prefWidth="264.0"
+                                  spacing="8.0"
+                                  styleClass="formatted-output-panel">
+                                <Label styleClass="section-heading" text="FORMATTED OUTPUT"/>
+                                <TextArea fx:id="solutionsTextArea"
+                                          editable="false"
+                                          promptText="Run the solver to generate formatted output."
+                                          styleClass="solutions-textarea"
+                                          wrapText="false"
+                                          VBox.vgrow="ALWAYS"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                </StackPane>
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

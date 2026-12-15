@@ -1,0 +1,986 @@
+/* ============================================================================
+ * Make a Square — Solid Dark Charcoal & Matte Black Engineering UI
+ * Pure JavaFX 21 CSS (100% solid opaque surfaces, zero glass/alpha/gradients)
+ * ============================================================================ */
+
+.root {
+    -fx-font-family: "Inter", "Segoe UI", "SF Pro Text", "Cantarell", "System";
+    -fx-font-size: 13px;
+    -fx-text-fill: #EAEAEF;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-opacity: 1.0;
+}
+
+/* Override Modena's built-in 0.4 disabled opacity so nothing looks glassy */
+.button:disabled,
+.label:disabled,
+.check-box:disabled,
+.slider:disabled,
+.text-area:disabled,
+.scroll-pane:disabled,
+.scroll-bar:disabled {
+    -fx-opacity: 1.0;
+}
+
+.app-root {
+    -fx-background-color: #141416;
+    -fx-border-color: #2A2A2F;
+    -fx-border-width: 1;
+    -fx-opacity: 1.0;
+}
+
+/* ============================================================================
+ * Custom Cross-Platform Window Title Bar
+ * ============================================================================ */
+
+.custom-title-bar {
+    -fx-background-color: #1A1A1D;
+    -fx-border-color: transparent transparent #2A2A2F transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-logo-icon {
+    -fx-fill: #D4D4DC;
+    -fx-stroke: transparent;
+}
+
+.window-title {
+    -fx-text-fill: #EAEAEF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.window-tag {
+    -fx-text-fill: #9A9AA4;
+    -fx-font-size: 11px;
+    -fx-background-color: #24242A;
+    -fx-border-color: #32323B;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 2 7 2 7;
+}
+
+.window-control-btn,
+.window-close-btn {
+    -fx-background-color: #1A1A1D;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-width: 0;
+    -fx-min-width: 44px;
+    -fx-pref-width: 44px;
+    -fx-max-width: 44px;
+    -fx-min-height: 38px;
+    -fx-pref-height: 38px;
+    -fx-max-height: 38px;
+    -fx-padding: 0;
+    -fx-opacity: 1.0;
+    -fx-cursor: hand;
+}
+
+.window-control-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #A4A4AE;
+    -fx-stroke-width: 1.35;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.window-control-btn:hover {
+    -fx-background-color: #2C2C34;
+}
+
+.window-control-btn:hover .window-control-icon {
+    -fx-stroke: #FFFFFF;
+}
+
+.window-close-btn:hover {
+    -fx-background-color: #DC2626;
+}
+
+.window-close-btn:hover .window-control-icon {
+    -fx-stroke: #FFFFFF;
+}
+
+/* ============================================================================
+ * Two-Column Workspace Layout
+ * ============================================================================ */
+
+.workspace-container {
+    -fx-background-color: #141416;
+}
+
+.sidebar-panel {
+    -fx-background-color: #1A1A1D;
+    -fx-border-color: transparent #2A2A2F transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-body {
+    -fx-background-color: #1A1A1D;
+}
+
+.sidebar-footer {
+    -fx-background-color: #1A1A1D;
+    -fx-border-color: #2A2A2F transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.right-workspace {
+    -fx-background-color: #141416;
+}
+
+.section-heading {
+    -fx-text-fill: #848490;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.section-divider {
+    -fx-background-color: #2A2A2F;
+}
+
+.muted-caption {
+    -fx-text-fill: #9A9AA4;
+    -fx-font-size: 11px;
+}
+
+.control-label {
+    -fx-text-fill: #EAEAEF;
+    -fx-font-size: 12px;
+}
+
+/* ============================================================================
+ * Live Cell Budget Bar & Counter
+ * ============================================================================ */
+
+.budget-box {
+    -fx-background-color: #141416;
+    -fx-border-color: #2E2E36;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 9 11 10 11;
+}
+
+.cell-counter-text {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #EAEAEF;
+}
+
+.cell-counter-text.budget-exact {
+    -fx-text-fill: #38A169;
+}
+
+.cell-counter-text.budget-over {
+    -fx-text-fill: #EF4444;
+}
+
+.budget-track {
+    -fx-background-color: #26262E;
+    -fx-background-radius: 2;
+}
+
+.budget-fill {
+    -fx-background-color: #9A9AA4;
+    -fx-background-radius: 2;
+}
+
+.budget-fill.budget-partial {
+    -fx-background-color: #D99B38;
+}
+
+.budget-fill.budget-exact {
+    -fx-background-color: #38A169;
+}
+
+.budget-fill.budget-over {
+    -fx-background-color: #DC2626;
+}
+
+/* ============================================================================
+ * Tetris Piece Selector Rows & Custom File Card
+ * ============================================================================ */
+
+.piece-row {
+    -fx-background-color: #1F1F24;
+    -fx-border-color: #303038;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 6 8 6 8;
+}
+
+.piece-row:hover {
+    -fx-border-color: #464652;
+}
+
+.piece-preview-well {
+    -fx-background-color: #0A0A0C;
+    -fx-border-color: #2C2C34;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.piece-name-label {
+    -fx-text-fill: #EAEAEF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.piece-cells-meta {
+    -fx-text-fill: #7A7A86;
+    -fx-font-size: 10px;
+}
+
+.stepper-btn {
+    -fx-background-color: #2B2B33;
+    -fx-border-color: #3F3F4B;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-text-fill: #F0F0F5;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-min-width: 24px;
+    -fx-pref-width: 24px;
+    -fx-max-width: 24px;
+    -fx-min-height: 24px;
+    -fx-pref-height: 24px;
+    -fx-max-height: 24px;
+    -fx-padding: 0;
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-opacity: 1.0;
+    -fx-cursor: hand;
+}
+
+.stepper-btn:hover {
+    -fx-background-color: #363640;
+    -fx-border-color: #525260;
+}
+
+.stepper-btn:disabled {
+    -fx-opacity: 1.0;
+    -fx-background-color: #202026;
+    -fx-border-color: #2E2E36;
+    -fx-text-fill: #6E6E7A;
+}
+
+.stepper-count {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7A7A86;
+    -fx-alignment: center;
+    -fx-min-width: 24px;
+    -fx-pref-width: 24px;
+}
+
+.stepper-count.stepper-count-active {
+    -fx-text-fill: #FFFFFF;
+}
+
+.loaded-file-card {
+    -fx-background-color: #1F1F24;
+    -fx-border-color: #303038;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 10 11 10 11;
+}
+
+.loaded-file-name {
+    -fx-text-fill: #EAEAEF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.inline-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #A4A4AE;
+    -fx-stroke-width: 1.3;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.custom-piece-chip {
+    -fx-background-color: #0A0A0C;
+    -fx-border-color: #2C2C34;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 5 6 5 6;
+}
+
+/* ============================================================================
+ * Buttons & Controls (100% Solid Opaque Matte Fills)
+ * ============================================================================ */
+
+.btn-primary {
+    -fx-background-color: #F0F0F5;
+    -fx-border-color: #FFFFFF;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-text-fill: #111113;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 8 14 8 14;
+    -fx-opacity: 1.0;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #FFFFFF;
+}
+
+.btn-primary:disabled {
+    -fx-opacity: 1.0;
+    -fx-background-color: #3E3E48;
+    -fx-border-color: #4E4E5A;
+    -fx-text-fill: #B0B0BC;
+}
+
+.btn-primary:disabled .btn-primary-icon {
+    -fx-fill: #B0B0BC;
+    -fx-opacity: 1.0;
+}
+
+.btn-primary-icon {
+    -fx-fill: #111113;
+    -fx-stroke: transparent;
+}
+
+.btn-secondary {
+    -fx-background-color: #2B2B33;
+    -fx-border-color: #3F3F4B;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-text-fill: #F0F0F5;
+    -fx-font-size: 12px;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 7 12 7 12;
+    -fx-opacity: 1.0;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #363640;
+    -fx-border-color: #525260;
+}
+
+.btn-secondary:disabled {
+    -fx-opacity: 1.0;
+    -fx-background-color: #202026;
+    -fx-border-color: #2E2E36;
+    -fx-text-fill: #7A7A86;
+}
+
+.btn-secondary:disabled .btn-icon {
+    -fx-stroke: #7A7A86;
+    -fx-opacity: 1.0;
+}
+
+.btn-compact-secondary {
+    -fx-background-color: #2B2B33;
+    -fx-border-color: #3F3F4B;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-text-fill: #F0F0F5;
+    -fx-font-size: 11px;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 3 9 3 9;
+    -fx-opacity: 1.0;
+    -fx-cursor: hand;
+}
+
+.btn-compact-secondary:hover {
+    -fx-background-color: #363640;
+    -fx-border-color: #525260;
+}
+
+.btn-compact-secondary:disabled {
+    -fx-opacity: 1.0;
+    -fx-background-color: #202026;
+    -fx-border-color: #2E2E36;
+    -fx-text-fill: #7A7A86;
+}
+
+.btn-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #E4E4EA;
+    -fx-stroke-width: 1.25;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* Bold Solid Red Stop Button (zero glass opacity in enabled & disabled states) */
+.btn-destructive {
+    -fx-background-color: #DC2626;
+    -fx-border-color: #EF4444;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 8 12 8 12;
+    -fx-opacity: 1.0;
+    -fx-cursor: hand;
+}
+
+.btn-destructive:hover {
+    -fx-background-color: #EF4444;
+    -fx-border-color: #F87171;
+}
+
+.btn-destructive:pressed {
+    -fx-background-color: #B91C1C;
+    -fx-border-color: #DC2626;
+}
+
+.btn-destructive:disabled {
+    -fx-opacity: 1.0;
+    -fx-background-color: #991B1B;
+    -fx-border-color: #B91C1C;
+    -fx-text-fill: #F2D6D6;
+}
+
+.btn-destructive-icon {
+    -fx-fill: #FFFFFF;
+    -fx-stroke: transparent;
+    -fx-opacity: 1.0;
+}
+
+.btn-destructive:disabled .btn-destructive-icon {
+    -fx-fill: #F2D6D6;
+    -fx-opacity: 1.0;
+}
+
+/* ============================================================================
+ * Dark CheckBox & Slider
+ * ============================================================================ */
+
+.dark-checkbox {
+    -fx-text-fill: #EAEAEF;
+    -fx-font-size: 12px;
+    -fx-opacity: 1.0;
+    -fx-cursor: hand;
+}
+
+.dark-checkbox .box {
+    -fx-background-color: #121215;
+    -fx-border-color: #3E3E4A;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 2;
+}
+
+.dark-checkbox:hover .box {
+    -fx-border-color: #5C5C6C;
+}
+
+.dark-checkbox:selected .box {
+    -fx-background-color: #F0F0F5;
+    -fx-border-color: #F0F0F5;
+}
+
+.dark-checkbox:selected .mark {
+    -fx-background-color: #111113;
+}
+
+.dark-checkbox:disabled {
+    -fx-opacity: 1.0;
+    -fx-text-fill: #7A7A86;
+}
+
+.dark-checkbox:disabled .box {
+    -fx-opacity: 1.0;
+    -fx-background-color: #1C1C22;
+    -fx-border-color: #2F2F38;
+}
+
+.delay-readout {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 11px;
+    -fx-text-fill: #F0F0F5;
+    -fx-background-color: #2B2B33;
+    -fx-border-color: #3F3F4B;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 2 7 2 7;
+}
+
+.slider-tick-label {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 10px;
+    -fx-text-fill: #7A7A86;
+}
+
+.dark-slider {
+    -fx-opacity: 1.0;
+}
+
+.dark-slider .track {
+    -fx-background-color: #2C2C34;
+    -fx-background-insets: 0;
+    -fx-background-radius: 2;
+    -fx-pref-height: 4px;
+}
+
+.dark-slider .thumb {
+    -fx-background-color: #F0F0F5;
+    -fx-border-color: #111113;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-pref-width: 13px;
+    -fx-pref-height: 13px;
+    -fx-cursor: hand;
+}
+
+.dark-slider .thumb:hover {
+    -fx-background-color: #FFFFFF;
+}
+
+.dark-slider:disabled {
+    -fx-opacity: 1.0;
+}
+
+.dark-slider:disabled .track {
+    -fx-background-color: #24242C;
+}
+
+.dark-slider:disabled .thumb {
+    -fx-background-color: #7A7A86;
+}
+
+/* ============================================================================
+ * Inline Validation Box (Solid Opaque)
+ * ============================================================================ */
+
+.validation-box {
+    -fx-background-color: #3B1719;
+    -fx-border-color: #DC2626;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 10 11 10 11;
+    -fx-opacity: 1.0;
+}
+
+.validation-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #F87171;
+    -fx-stroke-width: 1.3;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.validation-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.validation-item {
+    -fx-text-fill: #F5C6C8;
+    -fx-font-size: 11px;
+}
+
+/* ============================================================================
+ * Top Telemetry Status Strip & Tab Switcher
+ * ============================================================================ */
+
+.telemetry-bar {
+    -fx-background-color: #18181B;
+    -fx-border-color: transparent transparent #2A2A2F transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.telemetry-label {
+    -fx-text-fill: #7A7A86;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.telemetry-value {
+    -fx-text-fill: #EAEAEF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.telemetry-mono {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-text-fill: #EAEAEF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.telemetry-separator {
+    -fx-background-color: #2A2A2F;
+}
+
+.state-dot-idle {
+    -fx-background-color: #7A7A86;
+    -fx-background-radius: 4;
+}
+
+.state-dot-running {
+    -fx-background-color: #D99B38;
+    -fx-background-radius: 4;
+}
+
+.state-dot-completed {
+    -fx-background-color: #38A169;
+    -fx-background-radius: 4;
+}
+
+.state-dot-cancelled {
+    -fx-background-color: #8E8E98;
+    -fx-background-radius: 4;
+}
+
+.tab-switcher-bar {
+    -fx-background-color: #141416;
+    -fx-border-color: transparent transparent #2A2A2F transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-btn {
+    -fx-background-color: #141416;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-text-fill: #9A9AA4;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent transparent transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-background-radius: 4 4 0 0;
+    -fx-padding: 7 14 8 14;
+    -fx-opacity: 1.0;
+    -fx-cursor: hand;
+}
+
+.tab-btn:hover {
+    -fx-text-fill: #EAEAEF;
+    -fx-background-color: #1E1E24;
+}
+
+.tab-btn-active {
+    -fx-background-color: #222229;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent #FFFFFF transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-background-radius: 4 4 0 0;
+    -fx-padding: 7 14 8 14;
+    -fx-opacity: 1.0;
+    -fx-cursor: hand;
+}
+
+/* ============================================================================
+ * Worker Cards & Deep Harmonized Black 4x4 Puzzle Board Well
+ * ============================================================================ */
+
+.worker-card,
+.solution-card {
+    -fx-background-color: #1F1F24;
+    -fx-border-color: #303038;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-opacity: 1.0;
+}
+
+.worker-card:hover,
+.solution-card:hover {
+    -fx-border-color: #484854;
+}
+
+.worker-id-tag {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #EAEAEF;
+}
+
+.worker-title {
+    -fx-text-fill: #9A9AA4;
+    -fx-font-size: 11px;
+}
+
+.board-well {
+    -fx-background-color: #0A0A0C;
+    -fx-border-color: #2C2C34;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.cell-id-label {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.cell-id-label-compact {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.solution-meta-badge {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 10px;
+    -fx-text-fill: #9A9AA4;
+    -fx-background-color: #16161B;
+    -fx-border-color: #303038;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 2 6 2 6;
+}
+
+/* Worker Status Badges (100% Solid Opaque) */
+.status-badge {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-padding: 2 7 2 7;
+    -fx-opacity: 1.0;
+}
+
+.status-running {
+    -fx-text-fill: #111113;
+    -fx-background-color: #D99B26;
+    -fx-border-color: #E8AD3D;
+}
+
+.status-completed {
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #2E8B57;
+    -fx-border-color: #3DA36A;
+}
+
+.status-cancelled {
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #4A4A55;
+    -fx-border-color: #60606E;
+}
+
+.status-failed {
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #DC2626;
+    -fx-border-color: #EF4444;
+}
+
+/* ============================================================================
+ * Empty States & Solutions Tab
+ * ============================================================================ */
+
+.empty-state-box {
+    -fx-padding: 32;
+}
+
+.empty-state-icon {
+    -fx-fill: #2E2E36;
+    -fx-stroke: transparent;
+}
+
+.empty-state-title {
+    -fx-text-fill: #9A9AA4;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.empty-state-subtitle {
+    -fx-text-fill: #72727E;
+    -fx-font-size: 12px;
+}
+
+.solutions-header {
+    -fx-background-color: #141416;
+}
+
+.solutions-summary {
+    -fx-text-fill: #9A9AA4;
+    -fx-font-size: 12px;
+}
+
+.copy-feedback {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-text-fill: #38A169;
+    -fx-font-size: 11px;
+}
+
+.formatted-output-panel {
+    -fx-background-color: #1A1A1D;
+    -fx-border-color: #2E2E36;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 12;
+}
+
+.solutions-textarea {
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", "DejaVu Sans Mono", "Monospaced";
+    -fx-font-size: 13px;
+    -fx-text-fill: #EAEAEF;
+    -fx-prompt-text-fill: #72727E;
+    -fx-highlight-fill: #363642;
+    -fx-highlight-text-fill: #FFFFFF;
+    -fx-background-color: #0A0A0C;
+    -fx-border-color: #2C2C34;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-control-inner-background: #0A0A0C;
+    -fx-opacity: 1.0;
+}
+
+.solutions-textarea .content {
+    -fx-background-color: #0A0A0C;
+    -fx-background-radius: 4;
+    -fx-padding: 10;
+}
+
+.solutions-textarea .scroll-pane,
+.solutions-textarea .scroll-pane .viewport {
+    -fx-background-color: #0A0A0C;
+}
+
+/* ============================================================================
+ * Solid Dark ScrollPanes & ScrollBars (Override Modena Light Defaults)
+ * ============================================================================ */
+
+.sidebar-scroll {
+    -fx-background-color: #1A1A1D;
+    -fx-background: #1A1A1D;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.workspace-scroll {
+    -fx-background-color: #141416;
+    -fx-background: #141416;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.sidebar-scroll > .viewport {
+    -fx-background-color: #1A1A1D;
+}
+
+.workspace-scroll > .viewport {
+    -fx-background-color: #141416;
+}
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: #16161A;
+    -fx-pref-width: 8px;
+    -fx-pref-height: 8px;
+}
+
+.scroll-bar:vertical .track,
+.scroll-bar:horizontal .track {
+    -fx-background-color: #16161A;
+    -fx-border-color: #16161A;
+}
+
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #3A3A45;
+    -fx-background-radius: 4;
+    -fx-background-insets: 1;
+}
+
+.scroll-bar:vertical .thumb:hover,
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #525260;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: #16161A;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}
+
+/* Tooltip Styling (100% Solid) */
+.tooltip {
+    -fx-background-color: #25252C;
+    -fx-border-color: #464652;
+    -fx-border-width: 1;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-text-fill: #F0F0F5;
+    -fx-font-size: 11px;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-padding: 5 8 5 8;
+    -fx-opacity: 1.0;
+}
