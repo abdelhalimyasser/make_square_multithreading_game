@@ -61,13 +61,6 @@ public class SolverCoordinator {
         this.shutdownFlag = new AtomicBoolean(false);
     }
 
-    /**
-     * Validates the provided configuration and starts a new parallel search asynchronously.
-     * If a previous search is still active, it is cancelled before the new run begins.
-     *
-     * @param config puzzle pieces, animation delay, and flipping rules
-     * @throws IllegalStateException if {@link #shutdown()} has already been called
-     */
     public synchronized void start(SolverConfig config) {
         if (shutdownFlag.get()) {
             throw new IllegalStateException("SolverCoordinator has already been shut down.");
@@ -93,9 +86,6 @@ public class SolverCoordinator {
         this.activeSearchTask = coordinatorExecutor.submit(() -> executeSearch(config, runCancelFlag));
     }
 
-    /**
-     * Pauses all running solver workers using the shared condition variable.
-     */
     public void pause() {
         pauseLock.lock();
         try {
@@ -105,9 +95,6 @@ public class SolverCoordinator {
         }
     }
 
-    /**
-     * Resumes all paused solver workers by signaling the condition variable.
-     */
     public void resume() {
         pauseLock.lock();
         try {
@@ -118,11 +105,6 @@ public class SolverCoordinator {
         }
     }
 
-    /**
-     * Toggles between paused and running states.
-     *
-     * @return {@code true} if the solver is now paused; {@code false} if resumed
-     */
     public boolean togglePause() {
         pauseLock.lock();
         try {
@@ -141,9 +123,7 @@ public class SolverCoordinator {
         return pauseFlag.get();
     }
 
-    /**
-     * Requests immediate cancellation of any currently running search and its worker tasks.
-     */
+
     public synchronized void stop() {
         cancelFlag.set(true);
         // Unblock any paused workers so they observe cancellation immediately without deadlock.
@@ -160,10 +140,6 @@ public class SolverCoordinator {
         }
     }
 
-    /**
-     * Stops any active search and permanently shuts down all internal executor pools.
-     * Should be invoked when the application exits.
-     */
     public synchronized void shutdown() {
         if (shutdownFlag.compareAndSet(false, true)) {
             stop();
@@ -202,14 +178,6 @@ public class SolverCoordinator {
         }
     }
 
-    /**
-     * Spawns one worker per unique orientation of {@code anchor} and waits until all finish.
-     *
-     * @param anchor    selected anchor piece
-     * @param remaining all pieces except {@code anchor}
-     * @param config    solver execution settings
-     * @return {@code true} if this batch discovered at least one new solution
-     */
     private boolean runPieceBatch(Piece anchor, List<Piece> remaining, SolverConfig config) {
         return runPieceBatch(anchor, remaining, config, this.cancelFlag);
     }
@@ -266,13 +234,6 @@ public class SolverCoordinator {
         return solutionStore.count() > solutionsBefore;
     }
 
-    /**
-     * Blocks the coordinator thread until all submitted worker tasks in the current batch complete.
-     *
-     * @param batchLatch latch tracking remaining workers in the current batch
-     * @param tasks      futures representing the active worker batch
-     * @param runCancelFlag cancellation token for the current search run
-     */
     private void awaitBatchCompletion(
             CountDownLatch batchLatch,
             List<Future<?>> tasks,
