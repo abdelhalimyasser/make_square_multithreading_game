@@ -33,13 +33,6 @@
 
 ---
 
-## Team Members & Responsibilities
-
-| Name                  | GitHub                                                             | Module |
-|-----------------------|--------------------------------------------------------------------|--------|
-
-
----
 
 ## Getting Started
 > Make Sure than you have installed [**JDK 25**](https://download.oracle.com/java/25/archive/jdk-25.0.5.0.3_windows-x64_bin.exe), [**JavaFX**](https://gluonhq.com/products/javafx/) and [**Git**](https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-64-bit.exe) on your machine.
